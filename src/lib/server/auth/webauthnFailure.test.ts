@@ -140,6 +140,16 @@ test.each<[string, WebauthnFailureCategory, () => Promise<unknown>]>([
 		() => authenticationError({ clientData: { origin: 'https://evil.test' } })
 	],
 	[
+		'registration (cross-origin top origin)',
+		'origin',
+		() => registrationError({ clientData: { crossOrigin: true, topOrigin: 'https://evil.test' } })
+	],
+	[
+		'registration (same-origin top origin)',
+		'origin',
+		() => registrationError({ clientData: { topOrigin: 'https://evil.test' } })
+	],
+	[
 		'authentication (cross-origin top origin)',
 		'origin',
 		() => authenticationError({ clientData: { crossOrigin: true, topOrigin: 'https://evil.test' } })

@@ -4,15 +4,14 @@
 export type WebauthnFailureCategory =
 	'challenge' | 'origin' | 'rp-id' | 'user-verification' | 'counter' | 'other';
 
-// Apart from origin and RP ID mismatches, which throw a SimpleWebAuthnError with
-// a code, the failures throw a plain Error that only its message tells apart. Each
-// prefix is fixed library text that ends before any request field, so a request
-// cannot choose its category. Messages as of @simplewebauthn/server 14.1.0.
+// Origin, top origin and RP ID mismatches throw a SimpleWebAuthnError with a code.
+// The challenge, user presence, user verification and counter regression failures
+// throw a plain Error that only its message tells apart. Each prefix is fixed
+// library text that ends before any request field, so a request cannot choose its
+// category. Messages as of @simplewebauthn/server 14.2.0.
 const MESSAGE_PREFIXES: [string, WebauthnFailureCategory][] = [
 	['Unexpected registration response challenge "', 'challenge'],
 	['Unexpected authentication response challenge "', 'challenge'],
-	['Detected cross-origin authentication response from top origin of "', 'origin'],
-	['Unexpected top origin of "', 'origin'],
 	['User presence was required, but user was not present', 'user-verification'],
 	['User verification was required, but user could not be verified', 'user-verification'],
 	['User not present during authentication', 'user-verification'],
