@@ -1,9 +1,10 @@
 /**
  * True when a WebAuthn ceremony error represents a user cancellation/abort
- * rather than a real failure. `@simplewebauthn/browser` throws a `WebAuthnError`
- * carrying `code: 'ERROR_CEREMONY_ABORTED'` and wrapping the original
- * `DOMException` ('NotAllowedError' / 'AbortError') as its `cause`; some browsers
- * surface those DOMExceptions directly. Checking `err.message` (the old approach)
+ * rather than a real failure. `@simplewebauthn/browser` wraps the original
+ * `DOMException` as the `cause` of a `WebAuthnError`: a 'NotAllowedError' with
+ * `code: 'ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY'`, an 'AbortError' with
+ * `code: 'ERROR_CEREMONY_ABORTED'` when the ceremony had an abort signal. Some
+ * browsers surface those DOMExceptions directly. Checking `err.message` (the old approach)
  * is unreliable because the message text is not guaranteed to contain the name.
  */
 export function isPasskeyCancellation(err: unknown): boolean {
